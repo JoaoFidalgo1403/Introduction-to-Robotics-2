@@ -1,0 +1,28 @@
+TrajectoryPlannerROS:
+  # Robot Configuration Parameters
+  max_vel_x: 0.22      # Increase max speed for faster movement
+  min_vel_x: 0.12      # Allow a higher minimum speed to avoid stalling
+  
+  max_vel_theta: 0.8   # Slightly reduce to make turning smoother
+  min_vel_theta: -0.8
+  min_in_place_vel_theta: 0.4  # Reduce turning speed when in place
+
+  acc_lim_x: 2.5       # Allow higher acceleration for faster responses
+  acc_lim_y: 0.0
+  acc_lim_theta: 1.0   # Allow faster angular acceleration for smooth turns
+
+  # Goal Tolerance Parameters
+  xy_goal_tolerance: 0.05  # Tighten goal tolerance for less overshooting
+  yaw_goal_tolerance: 0.03 # Smaller yaw tolerance for more precise rotation
+
+  # Differential-drive robot configuration
+  holonomic_robot: false
+
+  # Forward Simulation Parameters
+  sim_time: 1.5        # Increase simulation time to allow for longer path look-ahead
+  vx_samples: 18
+  vtheta_samples: 30    # Increase angular samples to improve smoothness of turns
+  sim_granularity: 0.025 # Higher granularity for more accurate simulation
+
+  # Path evaluation
+  dwa: true            # Enable DWA for better dynamic obstacle avoidance
