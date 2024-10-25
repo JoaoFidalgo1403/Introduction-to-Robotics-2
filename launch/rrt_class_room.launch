@@ -24,6 +24,9 @@
   <!-- Waypoints -->
   <node name="waypoint_navigation" pkg="rrt_planner" type="waypoint_navigation.py" output="screen" />
 
+  <!-- Actual robot Path (for visualization) -->
+  <node pkg="rrt_planner" type="odom_to_path.py" name="odom_path_node" output="screen"/>
+
   <!-- move_base -->
   <node pkg="move_base" type="move_base" respawn="false" name="move_base" output="screen">
     <param name="base_local_planner" value="dwa_local_planner/DWAPlannerROS" />

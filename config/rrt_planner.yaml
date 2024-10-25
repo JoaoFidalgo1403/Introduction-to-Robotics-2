@@ -1,9 +1,9 @@
 RRTPlannerROS: {
-  goal_tolerance: 0.20,
+  goal_tolerance: 1,
 
   rrt: {
-    step: 0.05,
-    min_num_nodes: 200,
-    max_num_nodes: 5000,
+    step: 0.2,
+    min_num_nodes: 100,
+    max_num_nodes: 10000,
   }
 }

@@ -12,7 +12,9 @@ def move_to_goal(x, y, z, w):
     
     goal.target_pose.pose.position = Point(x, y, 0)
     goal.target_pose.pose.orientation = Quaternion(0, 0, z, w)
-    
+
+    move_base.wait_for_server(timeout=rospy.Duration(10))
+
     move_base.send_goal(goal)
     move_base.wait_for_result()
 
@@ -26,13 +28,13 @@ def move_to_goal(x, y, z, w):
 if __name__ == '__main__':
     try:
         rospy.init_node('multi_waypoint_navigation')
-        
-        move_base = actionlib.SimpleActionmove_base('move_base', MoveBaseAction)
+
+        move_base = actionlib.SimpleActionClient('move_base', MoveBaseAction)
         move_base.wait_for_server()
 
         waypoints = [
             {'x': 4.3, 'y': -4.5, 'z': 0.0, 'w': 1.0},  # Point 1
-            {'x': -1.3, 'y': -4.3, 'z': 0.0, 'w': 1.0}, # Point 2
+            {'x': 1.74, 'y': -4.47, 'z': 0.0, 'w': 1.0}, # Point 2
             {'x': 0.74, 'y': 0.51, 'z': 0.0, 'w': 1.0}, # Point 3
            {'x': 0.28, 'y': -2.1, 'z': 0.0, 'w': 1.0},  # Point 4
         ]
