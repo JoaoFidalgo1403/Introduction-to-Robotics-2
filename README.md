@@ -26,7 +26,7 @@ Autonomous navigation for a **TurtleBot3** robot in **ROS**, with a **Rapidly-ex
 - **Waypoint navigation:** a script sends the robot to four waypoints in turn around the classroom, and the robot's actual path is drawn in RViz for comparison.
 - **Collision avoidance:** the robot is given goals with obstacles in the way, to test how it plans and replans around them.
 
-Both classroom runs are recorded in `data/` as rosbags.
+The collision-avoidance run is recorded in `data/collision_avoidance.zip` as a rosbag.
 
 ## Running
 
